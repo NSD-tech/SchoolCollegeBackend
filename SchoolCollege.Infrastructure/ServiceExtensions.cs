@@ -24,6 +24,7 @@ namespace SchoolCollege.Infrastructure
             services.AddScoped<IContactRepository, ContactRepository>();
             services.AddScoped<ICourseRepository, CourseRepository>();
             services.AddScoped<IFacultyRepository, FacultyRepository>();
+            services.AddScoped<IGalleryRepository, GalleryRepository>();
 
             return services;
         }

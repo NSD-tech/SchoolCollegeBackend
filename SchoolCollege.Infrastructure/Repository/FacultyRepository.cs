@@ -1,11 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using SchoolCollege.Application.Repository;
 using SchoolCollege.Domain.Entities;
 using SchoolCollege.Infrastructure.Context;
 
 namespace SchoolCollege.Infrastructure.Repository
 {
-    public class FacultyRepository : IFacultyRepository
+    public class FacultyRepository : SchoolCollege.Application.Repository.IFacultyRepository
     {
         private readonly SchoolCollegeDbContext _context;
         public FacultyRepository(SchoolCollegeDbContext context) => _context = context;

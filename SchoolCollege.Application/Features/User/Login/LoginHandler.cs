@@ -1,59 +1,30 @@
-﻿using MediatR;
+using MediatR;
 using SchoolCollege.Application.Repository;
+using SchoolCollege.Application.Services;
 
 namespace SchoolCollege.Application.Features.User.Login
 {
     public class LoginHandler : IRequestHandler<LoginRequest, LoginResponse>
     {
         private readonly IUserRepository _userRepository;
+        private readonly ITokenService _tokenService;
 
-        public LoginHandler(IUserRepository userRepository)
+        public LoginHandler(IUserRepository userRepository, ITokenService tokenService)
         {
             _userRepository = userRepository;
+            _tokenService = tokenService;
         }
 
-        public async Task<LoginResponse> Handle(
-            LoginRequest request,
-            CancellationToken cancellationToken)
+        public async Task<LoginResponse> Handle(LoginRequest request, CancellationToken cancellationToken)
         {
-            // Find user by email
             var user = await _userRepository.GetByEmailAsync(request.Email);
+            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+                return new LoginResponse { IsSuccess = false, Message = "Invalid email or password." };
 
-            // Check user exists
-            if (user == null)
-            {
-                return new LoginResponse
-                {
-                    IsSuccess = false,
-                    Message = "Invalid email or password."
-                };
-            }
-
-            // Check password
-            bool isPasswordValid = BCrypt.Net.BCrypt.Verify(
-                request.Password,
-                user.PasswordHash);
-
-            if (!isPasswordValid)
-            {
-                return new LoginResponse
-                {
-                    IsSuccess = false,
-                    Message = "Invalid email or password."
-                };
-            }
-
-            // Check active status
             if (!user.IsActive)
-            {
-                return new LoginResponse
-                {
-                    IsSuccess = false,
-                    Message = "Your account is inactive."
-                };
-            }
+                return new LoginResponse { IsSuccess = false, Message = "Your account is inactive." };
 
-            // Return successful response
+            var token = _tokenService.CreateAccessToken(user);
             return new LoginResponse
             {
                 Id = user.Id,
@@ -62,6 +33,9 @@ namespace SchoolCollege.Application.Features.User.Login
                 Email = user.Email,
                 Mobile = user.Mobile,
                 Role = user.Role,
+                AccessToken = token.AccessToken,
+                TokenType = "Bearer",
+                ExpiresAtUtc = token.ExpiresAtUtc,
                 IsSuccess = true,
                 Message = "Login successful."
             };

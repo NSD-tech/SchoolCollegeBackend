@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SchoolCollege.Application/SchoolCollege.Application.csproj" />
+  <Project Path="SchoolCollege.Domain/SchoolCollege.Domain.csproj" />
+  <Project Path="SchoolCollege.Infrastructure/SchoolCollege.Infrastructure.csproj" />
+  <Project Path="SchoolCollegeBackend/SchoolCollegeBackend.csproj" />
+</Solution>

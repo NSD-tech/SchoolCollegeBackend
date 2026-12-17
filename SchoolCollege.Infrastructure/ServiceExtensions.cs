@@ -1,0 +1,28 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using SchoolCollege.Application.Repository;
+using SchoolCollege.Infrastructure.Context;
+using SchoolCollege.Infrastructure.Repository;
+
+namespace SchoolCollege.Infrastructure
+{
+    public static class ServiceExtensions
+    {
+        public static IServiceCollection AddInfrastructure(
+            this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            // Database registration
+            services.AddDbContext<SchoolCollegeDbContext>(options =>
+                options.UseSqlServer(
+                    configuration.GetConnectionString("DefaultConnection")));
+
+            // Repository registration
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IAdmissionRepository, AdmissionRepository>();
+
+            return services;
+        }
+    }
+}

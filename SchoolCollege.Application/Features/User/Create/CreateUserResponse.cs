@@ -1,0 +1,14 @@
+﻿namespace SchoolCollege.Application.Features.User.Create
+{
+    public class CreateUserResponse
+    {
+        public string Id { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string? LastName { get; set; }
+        public string Email { get; set; } = string.Empty;
+        public string? Mobile { get; set; }
+        public string Role { get; set; } = string.Empty;
+        public bool IsSuccess { get; set; }
+        public string Message { get; set; } = string.Empty;
+    }
+}

@@ -21,6 +21,7 @@ namespace SchoolCollege.Infrastructure
             // Repository registration
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IAdmissionRepository, AdmissionRepository>();
+            services.AddScoped<IContactRepository, ContactRepository>();
 
             return services;
         }

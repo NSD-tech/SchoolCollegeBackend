@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 
 namespace SchoolCollege.Application.Features.User.Create
 {
@@ -9,7 +9,6 @@ namespace SchoolCollege.Application.Features.User.Create
         public string Email { get; set; } = string.Empty;
         public string? Mobile { get; set; }
         public string Password { get; set; } = string.Empty;
-        public string? Role { get; set; }
         public string? Address { get; set; }
         public string? City { get; set; }
         public string? State { get; set; }

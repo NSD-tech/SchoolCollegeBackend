@@ -1,4 +1,4 @@
-using SchoolCollege.Domain.Entities;
+using FacultyEntity = SchoolCollege.Domain.Entities.Faculty;
 
 namespace SchoolCollege.Application.Features.Faculty.GetById
 {
@@ -6,6 +6,6 @@ namespace SchoolCollege.Application.Features.Faculty.GetById
     {
         public bool IsSuccess { get; set; }
         public string Message { get; set; } = string.Empty;
-        public Faculty? Data { get; set; }
+        public FacultyEntity? Data { get; set; }
     }
 }

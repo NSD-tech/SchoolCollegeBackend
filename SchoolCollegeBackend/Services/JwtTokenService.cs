@@ -1,6 +1,6 @@
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using SchoolCollege.Application.Services;
 using SchoolCollege.Domain.Entities;
@@ -11,10 +11,7 @@ namespace SchoolCollegeBackend.Services
     {
         private readonly IConfiguration _configuration;
 
-        public JwtTokenService(IConfiguration configuration)
-        {
-            _configuration = configuration;
-        }
+        public JwtTokenService(IConfiguration configuration) => _configuration = configuration;
 
         public (string AccessToken, DateTime ExpiresAtUtc) CreateAccessToken(User user)
         {
@@ -39,10 +36,19 @@ namespace SchoolCollegeBackend.Services
                 new Claim(ClaimTypes.Role, user.Role)
             };
 
-            var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
-            var credentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
-            var token = new JwtSecurityToken(issuer, audience, claims, now, expiresAtUtc, credentials);
-            return (new JwtSecurityTokenHandler().WriteToken(token), expiresAtUtc);
+            var descriptor = new SecurityTokenDescriptor
+            {
+                Issuer = issuer,
+                Audience = audience,
+                Subject = new ClaimsIdentity(claims),
+                NotBefore = now,
+                Expires = expiresAtUtc,
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
+                    SecurityAlgorithms.HmacSha256)
+            };
+
+            return (new JsonWebTokenHandler().CreateToken(descriptor), expiresAtUtc);
         }
     }
 }
